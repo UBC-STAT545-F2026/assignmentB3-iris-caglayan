@@ -1,16 +1,17 @@
 # Love in Lockdown: How Relationships Changed During the Pandemic
 
-**Live app:** [https://01a24977-b2e1-d0dc-e5a3-d9d57b5b25e2.share.connect.posit.cloud/]
+**Live app:** [https://iriscaglayan.shinyapps.io/hcmst-shiny-app/](https://iriscaglayan.shinyapps.io/hcmst-shiny-app/)
+
 ## What is the app about?
-This app explores how romantic relationships got affected during pandemic, being in lockdown, not going to work, having children at home all the time how did this affect couples? This app explores this using the data from the How Couples Meet and Stay Together (HCMST) study. Users can filter repondents by their age, number of children and their marriage status. The bar chart will give the number of respondants in each relationship group based on the filters minimum age, minimum number of children, marriage status.
+How did the COVID-19 pandemic affect couples? Lockdowns, not going to work, and having children at home all the time changed daily life for many families. This app explores how romantic relationships were affected during the pandemic, using data from the How Couples Meet and Stay Together (HCMST) study.
+
+Users can filter repondents by their age, number of children, income change and their marriage status. The bar chart will give the number of respondants in each relationship group based on the filters minimum age, minimum number of children, marriage status.
 
 ## Features
 
-1. **Figures**
-    - Bar chart: Shows how many people in the selected group said their relationship was *worse than before*, had *no change*, or was *better than before*.
-    - Table: Shows the number of respondents, their mean age, median relationship duration, and the percentage of the group in each quality category.
-
-2. **Interactive filters.** Choose a group of respondents by:
+1. **Bar chart.** Shows how many people in the selected group said their relationship was *worse than before*, had *no change*, or was *better than before*.
+2. **Summary table.** Groups the selected patients down by relationship quality, showing the number of respondents, mean age, median relationship duration, and the percentage of the group in each quality category.
+3. **Interactive filters.** Choose a group of respondents by:
    - minimum age
    - minimum number of children
    - how their income changed during the pandemic (much worse to much better)
@@ -21,11 +22,18 @@ This app explores how romantic relationships got affected during pandemic, being
 ### Installation: 
 Please install "shiny", "diversedata", "ggplot2", "dplyr" to run this code.
 
-### Gen AI:
- 1. When added the explanation on top of the app, I kept getting and error saying unexpected symbol adn I asked ChatGPT the reason because I had a double quote I have missed.
- 2. When I was setting the download button, I forgot to put the function around write.csv and CHATGPT told me I had to put function around write.csv to work.
- 3. In the validate function I forgot need() and it was giving an error saying Unexpected validation results, so I have asked ChatGPT what I was doing wrong and I realized I had to add need().
+## Data
 
-### Gen AI Reflection:
+The `hcmst` dataset from the `diversedata` R package, based on the How Couples Meet and Stay Together (HCMST) survey.
 
-I have used the tutorials provided every week as my main source, I have mimicked the BCL liquore shiny app and then I added my own tweaks. However, dowload part was not part of the tutorial and I had to find it on the internet and I've faced problems still cause I did forget the function before write.csv and used ChatGPT for help.
+## Gen AI statement
+
+I used ChatGPT and Claude to help debug and polish this assignment. I wrote the app code myself.
+
+**ChatGPT**
+1. When I added the explanation at the top of the app, I kept getting an "unexpected symbol" error. ChatGPT helped me see that I had a double quote inside a string.
+2. When setting up the download button, I forgot to wrap `write.csv` in a function. ChatGPT explained that `content` needs to be a function.
+3. In `validate()`, I forgot `need()` and got an "unexpected validation results" error. Asking ChatGPT helped me realize I needed to add `need()`.
+
+**Claude**
+1. Asked how to run and deploy the app, and how to fix deployment errors (pointing `deployApp()` at the folder instead of the file, and deploying to shinyapps.io instead of Posit Connect Cloud).
