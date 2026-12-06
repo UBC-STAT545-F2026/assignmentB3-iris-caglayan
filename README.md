@@ -1,6 +1,8 @@
 # Love in Lockdown: How Relationships Changed During the Pandemic
+
+**Live app:** [https://01a24977-b2e1-d0dc-e5a3-d9d57b5b25e2.share.connect.posit.cloud/]
 ## What is the app about?
-This app explores how romantic relationships got affected during pandemic, being in lockdown, not going to work, having children at home all the time how did this affect couples? This app explores this using the data from the How Couples Meet and Stay Together (HCMST) study. Users can filter repondents by their age, number of children, income change, and their marriage status. The bar chart will give the number of respondants in each relationship group based on the filters selected by users.
+This app explores how romantic relationships got affected during pandemic, being in lockdown, not going to work, having children at home all the time how did this affect couples? This app explores this using the data from the How Couples Meet and Stay Together (HCMST) study. Users can filter repondents by their age, number of children and their marriage status. The bar chart will give the number of respondants in each relationship group based on the filters minimum age, minimum number of children, marriage status.
 
 ## Features
 
