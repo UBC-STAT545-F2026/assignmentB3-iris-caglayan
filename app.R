@@ -8,12 +8,12 @@ data("hcmst", package = "diversedata")
 ui <- fluidPage(
     titlePanel("Love in Lockdown: How Relationships Changed During the Pandemic"),
     h4("About this app"),
-    p("This app explores the romantic relationships changed during the COVID-19 pandemic,
-       using the data from the How Couples Meet and Stay Together (HCMST) study."),
-    p("You can filters the respondents by their minimum age, minimum number
+    p("This app explores how romantic relationships changed during the COVID-19 pandemic,
+       using data from the How Couples Meet and Stay Together (HCMST) study."),
+    p("You can filter respondents by their minimum age, minimum number
        of children, how their income changed during the pandemic, and whether they are married."),
     p("The bar chart shows how many people in each relationship group reported that their
-       relationship was 'worse than before', 'better than before', or had 'no change'.
+       relationship was 'worse than before', 'better than before', or had 'no change' after the user filtered the data.
        The table breaks the group down by relationship quality, showing the number of respondents,
        their mean age, their median relationship duration, and the percentage of the group
        in each quality category. You can download the filtered data as a CSV file using the button below the table."),
@@ -23,7 +23,7 @@ ui <- fluidPage(
                         min = min(hcmst$subject_age, na.rm = TRUE),
                         max = max(hcmst$subject_age, na.rm = TRUE),
                         value = min(hcmst$subject_age, na.rm = TRUE)),
-            selectInput("children", "Number of Minimum Children:",
+            selectInput("children", "Minimum Number of Children:",
                         choices = c("Any", sort(unique(hcmst$children))),
                         selected = "Any"),
             selectInput(
@@ -76,8 +76,8 @@ server <- function(input, output, session) {
         ggplot(filtered(), aes(x = rel_change_during_pandemic)) +
             geom_bar(fill = "#4C72B0") +
             scale_x_discrete(
-                limits = c("worse_than_before", "no_change", "better_than_before")
-            ) +
+                limits = c("worse_than_before", "no_change", "better_than_before"),
+                labels = c("Worse than before", "No change", "Better than before"))  +
             labs(
                 title = "How Relationships Changed During the Pandemic",
                 x = "Relationship Change",
@@ -90,15 +90,14 @@ server <- function(input, output, session) {
                       "No match found. Try changing the filters."))
 
         filtered() %>%
-            group_by(relationship_quality) %>%
+        group_by(`Relationship quality` = relationship_quality) %>% 
             summarise(
-                respondents = n(),
-                mean_age = round(mean(subject_age, na.rm =TRUE), 1),
-                median_relationship_duration = round(median(relationship_duration, na.rm = TRUE), 1)
+                Respondents = n(),
+                `Mean age` = round(mean(subject_age, na.rm = TRUE), 1),
+                `Median relationship duration` = round(median(relationship_duration, na.rm = TRUE), 1)
             ) %>%
-            mutate(percent = round(100 * respondents / sum(respondents), 1))
-    })
-
+            mutate(`Percent (%)` = round(100 * Respondents / sum(Respondents), 1))})
+    
     output$download_data <- downloadHandler(
         filename = "filtered_data.csv",
         content = function(file) {

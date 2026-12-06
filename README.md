@@ -25,3 +25,7 @@ Please install "shiny", "diversedata", "ggplot2", "dplyr" to run this code.
  1. When added the explanation on top of the app, I kept getting and error saying unexpected symbol adn I asked ChatGPT the reason because I had a double quote I have missed.
  2. When I was setting the download button, I forgot to put the function around write.csv and CHATGPT told me I had to put function around write.csv to work.
  3. In the validate function I forgot need() and it was giving an error saying Unexpected validation results, so I have asked ChatGPT what I was doing wrong and I realized I had to add need().
+
+### Gen AI Reflection:
+
+I have used the tutorials provided every week as my main source, I have mimicked the BCL liquore shiny app and then I added my own tweaks. However, dowload part was not part of the tutorial and I had to find it on the internet and I've faced problems still cause I did forget the function before write.csv and used ChatGPT for help.
