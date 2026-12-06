@@ -71,7 +71,7 @@ server <- function(input, output, session) {
 
     output$relationship_plot <- renderPlot({
         validate(need(nrow(filtered()) > 0,
-                      "No match found. Try changing the filters."))
+                      "No match found for the plot. Try changing the filters."))
 
         ggplot(filtered(), aes(x = rel_change_during_pandemic)) +
             geom_bar(fill = "#4C72B0") +
@@ -87,7 +87,7 @@ server <- function(input, output, session) {
 
     output$relationship_table <- renderTable({
         validate(need(nrow(filtered()) > 0,
-                      "No match found. Try changing the filters."))
+                      "No match found for the table. Try changing the filters."))
 
         filtered() %>%
         group_by(`Relationship quality` = relationship_quality) %>% 
